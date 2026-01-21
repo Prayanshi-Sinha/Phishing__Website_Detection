@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Phishing URL Detector</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #3b82f6, #9333ea);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      max-width: 700px;
+      width: 100%;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      margin-top: 15px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    input[type="submit"] {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    input[type="submit"]:hover {
+      background: #2563eb;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+    .safe { color: green; font-weight: bold; }
+    .phish { color: red; font-weight: bold; }
+
+    /* Warning Box */
+    .warning-box {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 6px;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      font-weight: bold;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Phishing Website Detection</h1>
+
+    <!-- INVALID URL WARNING -->
+    {% if invalid_url %}
+      <div class="warning-box">
+        ⚠ Invalid URL! Please enter a valid URL like: https://example.com
+      </div>
+    {% endif %}
+
+    <form method="post" action="/predict">
+      <input type="text" name="url" placeholder="https://example.com/login" required>
+      <input type="submit" value="Check URL">
+    </form>
+
+    {% if result %}
+      <div class="result">
+        <p>Result: <span class="{{ 'phish' if result=='Phishing' else 'safe' }}">{{ result }}</span></p>
+        <p>Probability: {{ prob }}</p>
+      </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>

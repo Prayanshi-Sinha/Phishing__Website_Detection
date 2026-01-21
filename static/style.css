@@ -1,0 +1,83 @@
+/* General Page Styling */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f0f2f5, #dbeafe);
+  margin: 0;
+  padding: 0;
+}
+
+/* Center container */
+.container {
+  width: 50%;
+  margin: 80px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+/* Heading */
+h1 {
+  margin-bottom: 25px;
+  color: #1e3a8a;
+}
+
+/* Form */
+.url-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.url-form input {
+  width: 70%;
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #93c5fd;
+  border-radius: 8px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.url-form input:focus {
+  border-color: #2563eb;
+}
+
+.url-form button {
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.url-form button:hover {
+  background: #1e40af;
+}
+
+/* Result Box */
+.result-box {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Legitimate Result */
+.result-box.legitimate {
+  background: #dcfce7;
+  border: 2px solid #16a34a;
+  color: #166534;
+}
+
+/* Phishing Result */
+.result-box.phishing {
+  background: #fee2e2;
+  border: 2px solid #dc2626;
+  color: #991b1b;
+}
